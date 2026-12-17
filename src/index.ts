@@ -10,6 +10,8 @@ export interface Env {
   GEN_LIMITER?: RateLimit;
   /** Other keyed tools (including get_job polling) */
   CALL_LIMITER?: RateLimit;
+  /** Glama connector ownership claim token (public value) */
+  GLAMA_CLAIM?: string;
 }
 
 const INSTRUCTIONS = `GoEnhance generates images, videos and audio with many AI models.
@@ -93,6 +95,9 @@ export async function handleMcp(request: Request, env: Env, fetchImpl?: typeof f
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
+    if (url.pathname === "/mcp/.well-known/glama.json" && env.GLAMA_CLAIM) {
+      return withCors(Response.json({ $schema: "https://glama.ai/mcp/schemas/connector.json", claim: env.GLAMA_CLAIM }));
+    }
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });
 
     if (url.pathname === "/mcp" || url.pathname === "/mcp/") {

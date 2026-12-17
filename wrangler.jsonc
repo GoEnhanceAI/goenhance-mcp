@@ -6,7 +6,8 @@
   "compatibility_flags": ["nodejs_compat"],
   "observability": { "enabled": true },
   "vars": {
-    "GOENHANCE_API_BASE": "https://api.goenhance.ai"
+    "GOENHANCE_API_BASE": "https://api.goenhance.ai",
+    "GLAMA_CLAIM": "glama_claim_T9RJ-WDWd_o86wMNUW28qSPcJH14EMVp"
   },
   // namespace_id must be unique per rate limiter within the Cloudflare account
   "ratelimits": [
