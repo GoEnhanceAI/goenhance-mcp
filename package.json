@@ -1,13 +1,13 @@
 {
   "name": "goenhance-mcp",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "private": true,
   "description": "Remote MCP server for GoEnhance: generate AI images, videos and audio from any MCP client.",
   "license": "MIT",
   "homepage": "https://docs.goenhance.ai/guides/mcp",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/MewX-AI/goenhance-mcp.git"
+    "url": "git+https://github.com/GoEnhanceAI/goenhance-mcp.git"
   },
   "scripts": {
     "dev": "wrangler dev",

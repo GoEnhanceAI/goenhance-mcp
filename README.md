@@ -77,7 +77,7 @@ npx @modelcontextprotocol/inspector --cli http://localhost:8787/mcp --transport 
 
 ## Feedback
 
-Bug reports and suggestions are welcome in [issues](https://github.com/MewX-AI/goenhance-mcp/issues). For account or billing questions, email support@goenhance.ai.
+Bug reports and suggestions are welcome in [issues](https://github.com/GoEnhanceAI/goenhance-mcp/issues). For account or billing questions, email support@goenhance.ai.
 
 ## License
 

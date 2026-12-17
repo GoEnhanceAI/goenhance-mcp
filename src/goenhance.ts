@@ -1,7 +1,7 @@
 // Thin client for the GoEnhance API gateway (api.goenhance.ai).
 // No auth or billing logic here: the user's API key is forwarded as-is; quota, balance, concurrency and moderation are enforced by the gateway.
 
-export const VERSION = "0.1.1";
+export const VERSION = "0.1.2";
 
 /** Identifies this server to the gateway. */
 export const USER_AGENT = `goenhance-mcp/${VERSION}`;
