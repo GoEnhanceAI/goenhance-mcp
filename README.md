@@ -4,6 +4,7 @@ Remote [Model Context Protocol](https://modelcontextprotocol.io) server for [GoE
 
 - Endpoint: `https://mcp.goenhance.ai/mcp` (Streamable HTTP)
 - Auth: `Authorization: Bearer <your GoEnhance API key>`. Create a key at [platform.goenhance.ai/keys](https://platform.goenhance.ai/keys).
+- Website: [goenhance.ai/mcp](https://www.goenhance.ai/mcp)
 - Setup guide for each client: [docs.goenhance.ai/guides/mcp](https://docs.goenhance.ai/guides/mcp)
 - Listed in the [official MCP Registry](https://registry.modelcontextprotocol.io) as `ai.goenhance/mcp`
 
