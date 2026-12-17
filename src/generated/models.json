@@ -1,0 +1,2832 @@
+{
+  "generatedAt": "2026-12-17T04:11:30.302Z",
+  "models": [
+    {
+      "id": "gpt-image-2-6-sunburst",
+      "kind": "image",
+      "name": "GPT Image 2.6 Sunburst",
+      "provider": "OpenAI",
+      "category": "image-generation",
+      "summary": "GPT Image 2.6 tuned for editing precision, for workflows where edit fidelity matters most.",
+      "capabilities": [
+        "Text to image",
+        "Reference images",
+        "Quality control",
+        "Transparent background"
+      ],
+      "price": "from $0.0384 / image + reference inputs",
+      "pricing": [
+        {
+          "configuration": "1K · Low (≤1KB prompt)",
+          "tokens": "1.92 / image",
+          "usd": "$0.0384 / image"
+        },
+        {
+          "configuration": "2K · Low (≤1KB prompt)",
+          "tokens": "3.54 / image",
+          "usd": "$0.0708 / image"
+        },
+        {
+          "configuration": "4K · Low (≤1KB prompt)",
+          "tokens": "5.65 / image",
+          "usd": "$0.1130 / image"
+        },
+        {
+          "configuration": "1K · Medium (≤1KB prompt)",
+          "tokens": "3.12 / image",
+          "usd": "$0.0624 / image"
+        },
+        {
+          "configuration": "2K · Medium (≤1KB prompt)",
+          "tokens": "5.99 / image",
+          "usd": "$0.1198 / image"
+        },
+        {
+          "configuration": "4K · Medium (≤1KB prompt)",
+          "tokens": "9.73 / image",
+          "usd": "$0.1946 / image"
+        },
+        {
+          "configuration": "1K · High (≤1KB prompt)",
+          "tokens": "3.71 / image",
+          "usd": "$0.0742 / image"
+        },
+        {
+          "configuration": "2K · High (≤1KB prompt)",
+          "tokens": "7.19 / image",
+          "usd": "$0.1438 / image"
+        },
+        {
+          "configuration": "4K · High (≤1KB prompt)",
+          "tokens": "11.72 / image",
+          "usd": "$0.2344 / image"
+        },
+        {
+          "configuration": "1K · Xhigh (≤1KB prompt)",
+          "tokens": "6.33 / image",
+          "usd": "$0.1266 / image"
+        },
+        {
+          "configuration": "2K · Xhigh (≤1KB prompt)",
+          "tokens": "12.51 / image",
+          "usd": "$0.2502 / image"
+        },
+        {
+          "configuration": "4K · Xhigh (≤1KB prompt)",
+          "tokens": "20.58 / image",
+          "usd": "$0.4116 / image"
+        },
+        {
+          "configuration": "1K · Max (≤1KB prompt)",
+          "tokens": "13.82 / image",
+          "usd": "$0.2764 / image"
+        },
+        {
+          "configuration": "2K · Max (≤1KB prompt)",
+          "tokens": "27.74 / image",
+          "usd": "$0.5548 / image"
+        },
+        {
+          "configuration": "4K · Max (≤1KB prompt)",
+          "tokens": "45.88 / image",
+          "usd": "$0.9176 / image"
+        },
+        {
+          "configuration": "GIF · 9 frames, 512×512 · Low (≤1KB prompt)",
+          "tokens": "2.59 / GIF",
+          "usd": "$0.0518 / GIF"
+        },
+        {
+          "configuration": "GIF · 16 frames, 720×720 · Low (≤1KB prompt)",
+          "tokens": "5.65 / GIF",
+          "usd": "$0.1130 / GIF"
+        },
+        {
+          "configuration": "Reference input · each started 1,048,576 pixels per image",
+          "tokens": "2.1",
+          "usd": "$0.042"
+        },
+        {
+          "configuration": "Prompt · each additional started 1KB (UTF-8)",
+          "tokens": "0.33",
+          "usd": "$0.0066"
+        }
+      ],
+      "docsUrl": "https://docs.goenhance.ai/api-reference/image-api/gpt-image-2-6-sunburst",
+      "endpoint": "/api/v1/images/generations",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "model": {
+            "type": "string",
+            "enum": [
+              "gpt-image-2-6-sunburst"
+            ],
+            "description": "Model name. Must be `gpt-image-2-6-sunburst`."
+          },
+          "prompt": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32000,
+            "description": "Generation or editing instructions, up to 32,000 characters. Input billing uses the UTF-8 byte length of the trimmed prompt."
+          },
+          "ratio": {
+            "type": "string",
+            "enum": [
+              "auto",
+              "1:1",
+              "1:2",
+              "2:1",
+              "1:3",
+              "3:1",
+              "2:3",
+              "3:2",
+              "3:4",
+              "4:3",
+              "4:5",
+              "5:4",
+              "9:16",
+              "16:9",
+              "9:21",
+              "21:9"
+            ],
+            "default": "auto",
+            "description": "Output ratio. With auto, text generation uses 1:1; reference editing follows the first image."
+          },
+          "image_size": {
+            "type": "string",
+            "enum": [
+              "1k",
+              "2k",
+              "4k"
+            ],
+            "default": "1k",
+            "description": "Resolution tier. Together with `quality` it decides the price."
+          },
+          "quality": {
+            "type": "string",
+            "enum": [
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ],
+            "default": "low",
+            "description": "Rendering quality. Together with `image_size` it decides the price."
+          },
+          "background": {
+            "type": "string",
+            "enum": [
+              "opaque",
+              "transparent",
+              "auto"
+            ],
+            "default": "opaque",
+            "description": "`transparent` keeps the alpha channel. Does not affect pricing."
+          },
+          "image_list": {
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 16,
+            "items": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string",
+                  "format": "uri"
+                }
+              },
+              "required": [
+                "url"
+              ]
+            },
+            "description": "Up to 16 direct public image URLs. Each image must be readable, at most 50MB, and return HTTP 200 or 206 without redirects. Reference input is billed separately by its pixel dimensions."
+          },
+          "complexity": {
+            "type": "string",
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ],
+            "default": "high",
+            "description": "Planning intensity, independent of rendering quality. No additional charge."
+          },
+          "output_format": {
+            "type": "string",
+            "enum": [
+              "png",
+              "gif"
+            ],
+            "default": "png",
+            "description": "Output format. `gif` is text-to-image only and uses `size`, `frame_count` and `frame_duration_ms`."
+          },
+          "size": {
+            "type": "string",
+            "default": "auto",
+            "description": "GIF only. `auto` (each frame 512×512) or `WIDTHxHEIGHT` in multiples of 16.",
+            "example": "720x720"
+          },
+          "frame_count": {
+            "type": "integer",
+            "minimum": 2,
+            "maximum": 16,
+            "default": 9,
+            "description": "GIF only. Number of frames."
+          },
+          "frame_duration_ms": {
+            "type": "integer",
+            "minimum": 20,
+            "maximum": 2000,
+            "default": 200,
+            "description": "GIF only. Delay per frame in milliseconds."
+          }
+        },
+        "required": [
+          "model",
+          "prompt"
+        ]
+      }
+    },
+    {
+      "id": "gpt-image-2-5-flare",
+      "kind": "image",
+      "name": "GPT Image 2.5 Flare",
+      "provider": "OpenAI",
+      "category": "image-generation",
+      "summary": "GPT Image 2.5 tuned for speed, for high-quality everyday batch generation.",
+      "capabilities": [
+        "Text to image",
+        "Reference images",
+        "Quality control",
+        "Transparent background"
+      ],
+      "price": "from $0.006 / image",
+      "pricing": [
+        {
+          "configuration": "1K · Low",
+          "tokens": "0.32 / image",
+          "usd": "$0.0064 / image"
+        },
+        {
+          "configuration": "2K · Low",
+          "tokens": "0.64 / image",
+          "usd": "$0.0128 / image"
+        },
+        {
+          "configuration": "4K · Low",
+          "tokens": "1.07 / image",
+          "usd": "$0.0214 / image"
+        },
+        {
+          "configuration": "1K · Medium",
+          "tokens": "0.71 / image",
+          "usd": "$0.0142 / image"
+        },
+        {
+          "configuration": "2K · Medium",
+          "tokens": "1.45 / image",
+          "usd": "$0.0290 / image"
+        },
+        {
+          "configuration": "4K · Medium",
+          "tokens": "2.4 / image",
+          "usd": "$0.0480 / image"
+        },
+        {
+          "configuration": "1K · High",
+          "tokens": "2.84 / image",
+          "usd": "$0.0568 / image"
+        },
+        {
+          "configuration": "2K · High",
+          "tokens": "5.78 / image",
+          "usd": "$0.1156 / image"
+        },
+        {
+          "configuration": "4K · High",
+          "tokens": "9.61 / image",
+          "usd": "$0.1922 / image"
+        },
+        {
+          "configuration": "1K · XHigh",
+          "tokens": "5.06 / image",
+          "usd": "$0.1012 / image"
+        },
+        {
+          "configuration": "2K · XHigh",
+          "tokens": "10.28 / image",
+          "usd": "$0.2056 / image"
+        },
+        {
+          "configuration": "4K · XHigh",
+          "tokens": "17.08 / image",
+          "usd": "$0.3416 / image"
+        },
+        {
+          "configuration": "1K · Max",
+          "tokens": "11.38 / image",
+          "usd": "$0.2276 / image"
+        },
+        {
+          "configuration": "2K · Max",
+          "tokens": "23.12 / image",
+          "usd": "$0.4624 / image"
+        },
+        {
+          "configuration": "4K · Max",
+          "tokens": "38.42 / image",
+          "usd": "$0.7684 / image"
+        }
+      ],
+      "docsUrl": "https://docs.goenhance.ai/api-reference/image-api/gpt-image-2-5-flare",
+      "endpoint": "/api/v1/images/generations",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "model": {
+            "type": "string",
+            "enum": [
+              "gpt-image-2-5-flare"
+            ],
+            "description": "Model name. Must be `gpt-image-2-5-flare`."
+          },
+          "prompt": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32000,
+            "description": "Up to 32,000 characters; keep it under roughly 8,000 tokens for best results."
+          },
+          "ratio": {
+            "type": "string",
+            "enum": [
+              "auto",
+              "1:1",
+              "1:2",
+              "2:1",
+              "1:3",
+              "3:1",
+              "2:3",
+              "3:2",
+              "3:4",
+              "4:3",
+              "4:5",
+              "5:4",
+              "9:16",
+              "16:9",
+              "9:21",
+              "21:9"
+            ],
+            "default": "auto",
+            "description": "Aspect ratio. `auto` lets the model pick, and follows the reference image when one is supplied."
+          },
+          "image_size": {
+            "type": "string",
+            "enum": [
+              "1k",
+              "2k",
+              "4k"
+            ],
+            "default": "1k",
+            "description": "Resolution tier. Together with `quality` it decides the price."
+          },
+          "quality": {
+            "type": "string",
+            "enum": [
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ],
+            "default": "low",
+            "description": "Rendering quality. Together with `image_size` it decides the price."
+          },
+          "background": {
+            "type": "string",
+            "enum": [
+              "opaque",
+              "transparent"
+            ],
+            "default": "opaque",
+            "description": "`transparent` keeps the alpha channel. Does not affect pricing."
+          },
+          "image_list": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 16,
+            "items": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string",
+                  "format": "uri"
+                }
+              },
+              "required": [
+                "url"
+              ]
+            },
+            "description": "Reference images to edit, [{\"url\": \"https://...\"}]. Up to 16, each under 50MB."
+          }
+        },
+        "required": [
+          "model",
+          "prompt"
+        ]
+      }
+    },
+    {
+      "id": "nano-banana-pro",
+      "kind": "image",
+      "name": "Nano Banana Pro",
+      "provider": "Google",
+      "category": "image-generation",
+      "summary": "Premium image generation with web grounding and high-detail 4K output.",
+      "capabilities": [
+        "Text to image",
+        "Web search",
+        "High-detail output"
+      ],
+      "price": "from $0.14 / image",
+      "pricing": [
+        {
+          "configuration": "1K",
+          "tokens": "7 / image",
+          "usd": "$0.140 / image"
+        },
+        {
+          "configuration": "2K",
+          "tokens": "7 / image",
+          "usd": "$0.140 / image"
+        },
+        {
+          "configuration": "4K",
+          "tokens": "12 / image",
+          "usd": "$0.240 / image"
+        }
+      ],
+      "docsUrl": "https://docs.goenhance.ai/api-reference/image-api/nano-banana-pro",
+      "endpoint": "/api/v1/images/generations",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "model": {
+            "type": "string",
+            "enum": [
+              "nano-banana-pro"
+            ],
+            "description": "Model name. Must be `nano-banana-pro`."
+          },
+          "prompt": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "description": "Text prompt describing the image."
+          },
+          "ratio": {
+            "type": "string",
+            "enum": [
+              "auto",
+              "1:1",
+              "16:9",
+              "9:16",
+              "4:3",
+              "3:4",
+              "2:3",
+              "3:2",
+              "4:5",
+              "5:4",
+              "21:9"
+            ],
+            "description": "Output aspect ratio. Defaults to auto, which lets the model choose the framing from your prompt.",
+            "default": "auto"
+          },
+          "image_size": {
+            "type": "string",
+            "enum": [
+              "1k",
+              "2k",
+              "4k"
+            ],
+            "default": "1k",
+            "description": "Output resolution. Price per image:\n\n- 1k — 7 tokens ($0.140)\n- 2k — 7 tokens ($0.140)\n- 4k — 12 tokens ($0.240)"
+          },
+          "web_search": {
+            "type": "boolean",
+            "description": "Enable web search grounding."
+          }
+        },
+        "required": [
+          "model",
+          "prompt"
+        ]
+      }
+    },
+    {
+      "id": "nano-banana-pro-edit",
+      "kind": "image",
+      "name": "Nano Banana Pro Edit",
+      "provider": "Google",
+      "category": "image-editing",
+      "summary": "Premium prompt-based editing for complex multi-reference compositions up to 4K.",
+      "capabilities": [
+        "Prompt editing",
+        "1–9 references",
+        "Web search"
+      ],
+      "price": "from $0.14 / image",
+      "pricing": [
+        {
+          "configuration": "1K",
+          "tokens": "7 / image",
+          "usd": "$0.140 / image"
+        },
+        {
+          "configuration": "2K",
+          "tokens": "7 / image",
+          "usd": "$0.140 / image"
+        },
+        {
+          "configuration": "4K",
+          "tokens": "12 / image",
+          "usd": "$0.240 / image"
+        }
+      ],
+      "docsUrl": "https://docs.goenhance.ai/api-reference/image-api/nano-banana-pro-edit",
+      "endpoint": "/api/v1/images/generations",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "model": {
+            "type": "string",
+            "enum": [
+              "nano-banana-pro-edit"
+            ],
+            "description": "Model name. Must be `nano-banana-pro-edit`."
+          },
+          "prompt": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "description": "Text prompt describing the image."
+          },
+          "image_list": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string",
+                  "format": "uri"
+                }
+              }
+            },
+            "minItems": 1,
+            "maxItems": 9,
+            "description": "Reference images, e.g. [{\"url\": \"https://...\"}]."
+          },
+          "ratio": {
+            "type": "string",
+            "enum": [
+              "auto",
+              "1:1",
+              "16:9",
+              "9:16",
+              "4:3",
+              "3:4",
+              "2:3",
+              "3:2",
+              "4:5",
+              "5:4",
+              "21:9"
+            ],
+            "description": "Output aspect ratio. Defaults to auto, which lets the model choose the framing from your prompt.",
+            "default": "auto"
+          },
+          "image_size": {
+            "type": "string",
+            "enum": [
+              "1k",
+              "2k",
+              "4k"
+            ],
+            "default": "1k",
+            "description": "Output resolution. Price per image:\n\n- 1k — 7 tokens ($0.140)\n- 2k — 7 tokens ($0.140)\n- 4k — 12 tokens ($0.240)"
+          },
+          "web_search": {
+            "type": "boolean",
+            "description": "Enable web search grounding."
+          }
+        },
+        "required": [
+          "model",
+          "prompt",
+          "image_list"
+        ]
+      }
+    },
+    {
+      "id": "nano-banana-2-1",
+      "kind": "image",
+      "name": "Nano Banana 2.1",
+      "provider": "Google",
+      "category": "image-generation",
+      "summary": "Newer Nano Banana with sharper visuals, better typography and web grounding, output up to 4K.",
+      "capabilities": [
+        "Text to image",
+        "Web search",
+        "Thinking control"
+      ],
+      "price": "from $0.058 / image",
+      "pricing": [
+        {
+          "configuration": "1K",
+          "tokens": "2.92 / image",
+          "usd": "$0.0584 / image"
+        },
+        {
+          "configuration": "2K",
+          "tokens": "4.02 / image",
+          "usd": "$0.0804 / image"
+        },
+        {
+          "configuration": "4K",
+          "tokens": "8.08 / image",
+          "usd": "$0.1616 / image"
+        }
+      ],
+      "docsUrl": "https://docs.goenhance.ai/api-reference/image-api/nano-banana-2-1",
+      "endpoint": "/api/v1/images/generations",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "model": {
+            "type": "string",
+            "enum": [
+              "nano-banana-2-1"
+            ],
+            "description": "Model name. Must be `nano-banana-2-1`."
+          },
+          "prompt": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "description": "Text prompt describing the image."
+          },
+          "ratio": {
+            "type": "string",
+            "enum": [
+              "auto",
+              "1:1",
+              "16:9",
+              "9:16",
+              "4:3",
+              "3:4",
+              "2:3",
+              "3:2",
+              "4:5",
+              "5:4",
+              "21:9",
+              "1:4",
+              "4:1",
+              "1:8",
+              "8:1"
+            ],
+            "description": "Output aspect ratio. Defaults to auto, which lets the model choose the framing from your prompt.",
+            "default": "auto"
+          },
+          "image_size": {
+            "type": "string",
+            "enum": [
+              "1k",
+              "2k",
+              "4k"
+            ],
+            "default": "1k",
+            "description": "Output resolution. Price per image:\n\n- 1k — 2.92 tokens ($0.0584)\n- 2k — 4.02 tokens ($0.0804)\n- 4k — 8.08 tokens ($0.1616)\n\n`0.5k` is not available on this model."
+          },
+          "web_search": {
+            "type": "boolean",
+            "description": "Enable web search grounding."
+          },
+          "thinking_level": {
+            "type": "string",
+            "enum": [
+              "High",
+              "Minimal"
+            ],
+            "description": "Reasoning depth. Omit it to use the model's default (medium); thinking cannot be turned off on this model."
+          }
+        },
+        "required": [
+          "model",
+          "prompt"
+        ]
+      }
+    },
+    {
+      "id": "nano-banana-2-1-edit",
+      "kind": "image",
+      "name": "Nano Banana 2.1 Edit",
+      "provider": "Google",
+      "category": "image-editing",
+      "summary": "Image editing with sharper visuals, better typography and up to nine references.",
+      "capabilities": [
+        "Prompt editing",
+        "1–9 references",
+        "Web search"
+      ],
+      "price": "from $0.058 / image",
+      "pricing": [
+        {
+          "configuration": "1K",
+          "tokens": "2.92 / image",
+          "usd": "$0.0584 / image"
+        },
+        {
+          "configuration": "2K",
+          "tokens": "4.02 / image",
+          "usd": "$0.0804 / image"
+        },
+        {
+          "configuration": "4K",
+          "tokens": "8.08 / image",
+          "usd": "$0.1616 / image"
+        }
+      ],
+      "docsUrl": "https://docs.goenhance.ai/api-reference/image-api/nano-banana-2-1-edit",
+      "endpoint": "/api/v1/images/generations",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "model": {
+            "type": "string",
+            "enum": [
+              "nano-banana-2-1-edit"
+            ],
+            "description": "Model name. Must be `nano-banana-2-1-edit`."
+          },
+          "prompt": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "description": "Text prompt describing the image."
+          },
+          "image_list": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string",
+                  "format": "uri"
+                }
+              }
+            },
+            "minItems": 1,
+            "maxItems": 9,
+            "description": "Reference images, e.g. [{\"url\": \"https://...\"}]."
+          },
+          "ratio": {
+            "type": "string",
+            "enum": [
+              "auto",
+              "1:1",
+              "16:9",
+              "9:16",
+              "4:3",
+              "3:4",
+              "2:3",
+              "3:2",
+              "4:5",
+              "5:4",
+              "21:9",
+              "1:4",
+              "4:1",
+              "1:8",
+              "8:1"
+            ],
+            "description": "Output aspect ratio. Defaults to auto, which lets the model choose the framing from your prompt.",
+            "default": "auto"
+          },
+          "image_size": {
+            "type": "string",
+            "enum": [
+              "1k",
+              "2k",
+              "4k"
+            ],
+            "default": "1k",
+            "description": "Output resolution. Price per image:\n\n- 1k — 2.92 tokens ($0.0584)\n- 2k — 4.02 tokens ($0.0804)\n- 4k — 8.08 tokens ($0.1616)\n\n`0.5k` is not available on this model."
+          },
+          "web_search": {
+            "type": "boolean",
+            "description": "Enable web search grounding."
+          },
+          "thinking_level": {
+            "type": "string",
+            "enum": [
+              "High",
+              "Minimal"
+            ],
+            "description": "Reasoning depth. Omit it to use the model's default (medium); thinking cannot be turned off on this model."
+          }
+        },
+        "required": [
+          "model",
+          "prompt",
+          "image_list"
+        ]
+      }
+    },
+    {
+      "id": "seedream-5-5",
+      "kind": "image",
+      "name": "Seedream 5.5",
+      "provider": "ByteDance",
+      "category": "image-generation",
+      "summary": "Latest Seedream for text-to-image and editing with up to 10 references, plus transparent or auto background output. 1K and 1.5K cost the same.",
+      "capabilities": [
+        "Text to image",
+        "Image to image",
+        "1–10 references",
+        "Transparent background"
+      ],
+      "price": "from $0.0208 / image",
+      "pricing": [
+        {
+          "configuration": "1K / 1.5K",
+          "tokens": "1.04 / image",
+          "usd": "$0.0208 / image"
+        },
+        {
+          "configuration": "2K",
+          "tokens": "1.82 / image",
+          "usd": "$0.0364 / image"
+        },
+        {
+          "configuration": "+ Each reference image",
+          "tokens": "0.42 / input image",
+          "usd": "$0.0084 / input image"
+        }
+      ],
+      "docsUrl": "https://docs.goenhance.ai/api-reference/image-api/seedream-5-5",
+      "endpoint": "/api/v1/images/generations",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "model": {
+            "type": "string",
+            "enum": [
+              "seedream-5-5"
+            ],
+            "description": "Model name. Must be `seedream-5-5`."
+          },
+          "prompt": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000,
+            "description": "Text prompt describing the image."
+          },
+          "ratio": {
+            "type": "string",
+            "enum": [
+              "auto",
+              "1:1",
+              "2:3",
+              "3:2",
+              "3:4",
+              "4:3",
+              "4:5",
+              "5:4",
+              "9:16",
+              "16:9",
+              "21:9",
+              "9:21"
+            ],
+            "description": "Output aspect ratio. Defaults to auto, which lets the model choose the framing from your prompt.",
+            "default": "auto"
+          },
+          "image_size": {
+            "type": "string",
+            "enum": [
+              "1K",
+              "1.5K",
+              "2K"
+            ],
+            "default": "2K",
+            "description": "Output quality tier. 1K and 1.5K cost the same; 2K costs more. Defaults to 2K."
+          },
+          "image_list": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string",
+                  "format": "uri"
+                }
+              },
+              "required": [
+                "url"
+              ]
+            },
+            "description": "Optional reference images for image-to-image or editing, [{\"url\": \"https://...\"}]. Up to 10 images, each up to 30MB. Each reference image adds an input fee.",
+            "minItems": 1,
+            "maxItems": 10
+          },
+          "background": {
+            "type": "string",
+            "enum": [
+              "opaque",
+              "transparent",
+              "auto"
+            ],
+            "default": "opaque",
+            "description": "`opaque` (default) gives a solid background. `transparent` gives a real alpha channel, with or without input images. `auto` lets the model decide, and the result reports `background` as `transparent` or `opaque`. `transparent` and `auto` output png; combining them with `output_format: jpeg` is rejected."
+          },
+          "output_format": {
+            "type": "string",
+            "enum": [
+              "png",
+              "jpeg"
+            ],
+            "default": "jpeg",
+            "description": "Output file format. Defaults to png when `background` is `transparent` or `auto`."
+          }
+        },
+        "required": [
+          "model",
+          "prompt"
+        ]
+      }
+    },
+    {
+      "id": "flux-2-9b",
+      "kind": "image",
+      "name": "FLUX.2 klein 9B",
+      "provider": "Black Forest Labs",
+      "category": "image-generation",
+      "summary": "Fast, low-cost text-to-image and image-to-image generation at a flat per-image price.",
+      "capabilities": [
+        "Text to image",
+        "Image to image",
+        "Aspect ratios"
+      ],
+      "price": "from $0.008 / image",
+      "pricing": [
+        {
+          "configuration": "Model default",
+          "tokens": "0.4 / image",
+          "usd": "$0.008 / image"
+        }
+      ],
+      "docsUrl": "https://docs.goenhance.ai/api-reference/image-api/flux-2-9b",
+      "endpoint": "/api/v1/images/generations",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "model": {
+            "type": "string",
+            "enum": [
+              "flux-2-9b"
+            ],
+            "description": "Model name. Must be `flux-2-9b`."
+          },
+          "prompt": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "description": "Text prompt describing the image."
+          },
+          "image_list": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string",
+                  "format": "uri"
+                }
+              }
+            },
+            "minItems": 1,
+            "maxItems": 9,
+            "description": "Optional reference images, e.g. [{\"url\": \"https://...\"}]. When provided, runs image-to-image."
+          },
+          "ratio": {
+            "type": "string",
+            "enum": [
+              "1:1",
+              "2:3",
+              "3:2",
+              "4:3",
+              "3:4",
+              "16:9",
+              "9:16"
+            ],
+            "description": "Aspect ratio of the generated image. Defaults to the model's own default when omitted."
+          }
+        },
+        "required": [
+          "model",
+          "prompt"
+        ]
+      }
+    },
+    {
+      "id": "qwen-image-edit",
+      "kind": "image",
+      "name": "Qwen Image Edit 2511",
+      "provider": "Alibaba",
+      "category": "image-editing",
+      "summary": "Precise editing of one or two reference images, driven by natural-language instructions.",
+      "capabilities": [
+        "Prompt editing",
+        "1-2 references",
+        "Preserve source size"
+      ],
+      "price": "from $0.02 / image",
+      "pricing": [
+        {
+          "configuration": "Source or custom ratio",
+          "tokens": "1 / image",
+          "usd": "$0.020 / image"
+        }
+      ],
+      "docsUrl": "https://docs.goenhance.ai/api-reference/image-api/qwen-image-edit",
+      "endpoint": "/api/v1/images/generations",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "model": {
+            "type": "string",
+            "enum": [
+              "qwen-image-edit"
+            ],
+            "description": "Model name. Must be `qwen-image-edit`."
+          },
+          "prompt": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "description": "Instruction describing the edit to apply."
+          },
+          "image_list": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 2,
+            "items": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string",
+                  "format": "uri"
+                }
+              },
+              "required": [
+                "url"
+              ]
+            },
+            "description": "Reference images to edit. 1 or 2 items, [{\"url\": \"https://...\"}]. With two images, describe in the prompt how they should be combined."
+          },
+          "ratio": {
+            "type": "string",
+            "enum": [
+              "auto",
+              "1:1",
+              "2:3",
+              "3:2",
+              "3:4",
+              "4:3",
+              "9:16",
+              "16:9"
+            ],
+            "default": "auto",
+            "description": "Output aspect ratio. `auto` keeps the input image size."
+          }
+        },
+        "required": [
+          "model",
+          "prompt",
+          "image_list"
+        ]
+      }
+    },
+    {
+      "id": "goenhance-2-0",
+      "kind": "image",
+      "name": "GoEnhance 2.0",
+      "provider": "GoEnhance",
+      "category": "image-generation",
+      "summary": "GoEnhance's flagship image model: high-quality text to image and editing with up to 10 free reference images, transparent PNG support, and 1K / 1.5K / 2K at the same price.",
+      "capabilities": [
+        "Text to image",
+        "Image to image",
+        "1–10 references",
+        "Transparent background"
+      ],
+      "price": "from $0.0222 / image",
+      "pricing": [
+        {
+          "configuration": "1K / 1.5K / 2K",
+          "tokens": "1.11 / image",
+          "usd": "$0.0222 / image"
+        }
+      ],
+      "docsUrl": "https://docs.goenhance.ai/api-reference/image-api/goenhance-2-0",
+      "endpoint": "/api/v1/images/generations",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "model": {
+            "type": "string",
+            "enum": [
+              "goenhance-2-0"
+            ],
+            "description": "Model name. Must be `goenhance-2-0`."
+          },
+          "prompt": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "description": "Text prompt describing the image."
+          },
+          "ratio": {
+            "type": "string",
+            "enum": [
+              "auto",
+              "1:1",
+              "2:3",
+              "3:2",
+              "3:4",
+              "4:3",
+              "4:5",
+              "5:4",
+              "9:16",
+              "16:9",
+              "21:9",
+              "9:21"
+            ],
+            "description": "Output aspect ratio. Defaults to auto, which lets the model choose the framing from your prompt.",
+            "default": "auto"
+          },
+          "image_size": {
+            "type": "string",
+            "enum": [
+              "1K",
+              "1.5K",
+              "2K"
+            ],
+            "default": "2K",
+            "description": "Output quality tier. 1K, 1.5K and 2K all cost the same, so the default is 2K."
+          },
+          "image_list": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string",
+                  "format": "uri"
+                }
+              },
+              "required": [
+                "url"
+              ]
+            },
+            "description": "Optional reference images for image-to-image or editing, [{\"url\": \"https://...\"}]. Up to 10 images, each up to 30MB. Reference images are free.",
+            "minItems": 1,
+            "maxItems": 10
+          },
+          "background": {
+            "type": "string",
+            "enum": [
+              "opaque",
+              "transparent"
+            ],
+            "default": "opaque",
+            "description": "Set to `transparent` to keep an existing alpha channel. Needs exactly one input image, a PNG that already has transparent pixels (this does not remove backgrounds). Output is png; combining it with `output_format: jpeg` is rejected."
+          },
+          "output_format": {
+            "type": "string",
+            "enum": [
+              "png",
+              "jpeg"
+            ],
+            "default": "jpeg",
+            "description": "Output file format. Defaults to png when `background` is `transparent`."
+          }
+        },
+        "required": [
+          "model",
+          "prompt"
+        ]
+      }
+    },
+    {
+      "id": "background-remover",
+      "kind": "image",
+      "name": "Background Remover",
+      "provider": "GoEnhance",
+      "category": "image-editing",
+      "summary": "Cuts the subject out of a photo or an anime illustration and returns a transparent PNG at the original size, with clean hair and soft edges.",
+      "capabilities": [
+        "Transparent PNG",
+        "Hair-level edges",
+        "Photo and anime modes"
+      ],
+      "price": "from $0.01 / image",
+      "pricing": [
+        {
+          "configuration": "Source resolution",
+          "tokens": "0.5 / image",
+          "usd": "$0.010 / image"
+        }
+      ],
+      "docsUrl": "https://docs.goenhance.ai/api-reference/image-api/background-remover",
+      "endpoint": "/api/v1/images/generations",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "model": {
+            "type": "string",
+            "enum": [
+              "background-remover"
+            ],
+            "description": "Model name. Must be `background-remover`."
+          },
+          "image_url": {
+            "type": "string",
+            "format": "uri",
+            "minLength": 1,
+            "description": "URL of the image to cut out. Must be an `https://` link that is publicly reachable, at most 50 MB and at most 36 megapixels."
+          },
+          "image_type": {
+            "type": "string",
+            "enum": [
+              "general",
+              "anime"
+            ],
+            "default": "general",
+            "description": "What kind of image it is. `general` (default) for photos; `anime` for anime characters and illustrations only, since it breaks hair into fragments on real photos."
+          },
+          "background_color": {
+            "type": "string",
+            "pattern": "^#?[0-9a-fA-F]{6}$",
+            "description": "Optional. A hex colour such as `#FFFFFF`. When set, the subject is placed on this solid colour and the PNG has no transparency. When omitted, the background is transparent.",
+            "example": "#FFFFFF"
+          }
+        },
+        "required": [
+          "model",
+          "image_url"
+        ]
+      }
+    },
+    {
+      "id": "image-upscaler-pro",
+      "kind": "image",
+      "name": "Image Upscaler Pro",
+      "provider": "GoEnhance",
+      "category": "image-editing",
+      "summary": "Professional photo enhancement: upscale a photo 4× with generated detail, or denoise, sharpen and restore faces at the original size. Outputs PNG.",
+      "capabilities": [
+        "4× upscale",
+        "Denoise",
+        "Sharpen",
+        "Face restore"
+      ],
+      "price": "from $0.04 / image",
+      "pricing": [
+        {
+          "configuration": "Upscale 4×",
+          "tokens": "4 / image",
+          "usd": "$0.080 / image"
+        },
+        {
+          "configuration": "Face restore",
+          "tokens": "3 / image",
+          "usd": "$0.060 / image"
+        },
+        {
+          "configuration": "Denoise",
+          "tokens": "2 / image",
+          "usd": "$0.040 / image"
+        },
+        {
+          "configuration": "Sharpen",
+          "tokens": "2 / image",
+          "usd": "$0.040 / image"
+        }
+      ],
+      "docsUrl": "https://docs.goenhance.ai/api-reference/image-api/image-upscaler-pro",
+      "endpoint": "/api/v1/images/generations",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "model": {
+            "type": "string",
+            "enum": [
+              "image-upscaler-pro"
+            ],
+            "description": "Model name. Must be `image-upscaler-pro`."
+          },
+          "image_url": {
+            "type": "string",
+            "format": "uri",
+            "minLength": 1,
+            "description": "URL of the image to enhance. Must be an `https://` link that is publicly reachable, at most 32 MB; at most 1 megapixel for `upscale` and 4 megapixels for the other modes."
+          },
+          "enhance_type": {
+            "type": "string",
+            "enum": [
+              "upscale",
+              "denoise",
+              "sharpen",
+              "face"
+            ],
+            "default": "upscale",
+            "description": "Enhancement mode. `upscale` (default) enlarges 4×; `denoise`, `sharpen` and `face` keep the original size."
+          }
+        },
+        "required": [
+          "model",
+          "image_url"
+        ]
+      }
+    },
+    {
+      "id": "seedance-2-0",
+      "kind": "video",
+      "name": "Seedance 2.0",
+      "provider": "ByteDance",
+      "category": "video-generation",
+      "summary": "Highest-quality Seedance output with native audio and resolutions up to 4K.",
+      "capabilities": [
+        "Text to video",
+        "Image to video",
+        "Native audio"
+      ],
+      "price": "from $0.120 / sec",
+      "pricing": [
+        {
+          "configuration": "480p",
+          "tokens": "5.98 / sec",
+          "usd": "$0.120 / sec"
+        },
+        {
+          "configuration": "720p",
+          "tokens": "12.94 / sec",
+          "usd": "$0.259 / sec"
+        },
+        {
+          "configuration": "1080p",
+          "tokens": "32.24 / sec",
+          "usd": "$0.645 / sec"
+        },
+        {
+          "configuration": "4K",
+          "tokens": "65.78 / sec",
+          "usd": "$1.316 / sec"
+        }
+      ],
+      "docsUrl": "https://docs.goenhance.ai/api-reference/video-generations/seedance-2-0",
+      "endpoint": "/api/v1/videos/generations",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "model": {
+            "type": "string",
+            "enum": [
+              "seedance-2-0"
+            ],
+            "description": "Model name. Must be `seedance-2-0`."
+          },
+          "prompt": {
+            "type": "string",
+            "description": "Text prompt. Chinese: recommended up to 500 characters; English: recommended up to 1000 words."
+          },
+          "image_urls": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            },
+            "minItems": 1,
+            "maxItems": 2,
+            "description": "Optional. One URL creates first-frame image-to-video; two URLs create first/last-frame video. Compatible aliases: `image_url` and `image_end_url`."
+          },
+          "duration": {
+            "type": "integer",
+            "minimum": 4,
+            "maximum": 15,
+            "default": 5,
+            "description": "Any integer from 4 to 15 seconds."
+          },
+          "quality": {
+            "type": "string",
+            "enum": [
+              "480p",
+              "720p",
+              "1080p",
+              "4k"
+            ],
+            "default": "720p",
+            "description": "Output resolution. `resolution` is accepted as a compatible alias."
+          },
+          "aspect_ratio": {
+            "type": "string",
+            "enum": [
+              "16:9",
+              "9:16",
+              "1:1",
+              "4:3",
+              "3:4",
+              "21:9",
+              "adaptive"
+            ],
+            "default": "16:9",
+            "description": "Output aspect ratio. Image-to-video defaults to `adaptive`. `ratio` is accepted as a compatible alias."
+          },
+          "generate_audio": {
+            "type": "boolean",
+            "default": true,
+            "description": "Generate synchronized audio at no additional charge."
+          },
+          "content_filter": {
+            "type": "boolean",
+            "default": true,
+            "description": "Standard filtering is enabled by default. `false` relaxes filtering and adds 10% to the task cost; illegal content remains blocked."
+          },
+          "callback_url": {
+            "type": "string",
+            "format": "uri",
+            "description": "Optional public HTTPS callback URL. `custom_callback_url` is accepted as a compatible alias."
+          }
+        },
+        "required": [
+          "model",
+          "prompt"
+        ]
+      }
+    },
+    {
+      "id": "seedance-2-5",
+      "kind": "video",
+      "name": "Seedance 2.5",
+      "provider": "ByteDance",
+      "category": "video-generation",
+      "summary": "Latest Seedance generation with native audio and clips up to 30 seconds.",
+      "capabilities": [
+        "Text to video",
+        "Image to video",
+        "Native audio"
+      ],
+      "price": "from $0.170 / sec",
+      "pricing": [
+        {
+          "configuration": "480p",
+          "tokens": "8.515 / sec",
+          "usd": "$0.1703 / sec"
+        },
+        {
+          "configuration": "720p",
+          "tokens": "18.265 / sec",
+          "usd": "$0.3653 / sec"
+        }
+      ],
+      "docsUrl": "https://docs.goenhance.ai/api-reference/video-generations/seedance-2-5",
+      "endpoint": "/api/v1/videos/generations",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "model": {
+            "type": "string",
+            "enum": [
+              "seedance-2-5"
+            ],
+            "description": "Model name. Must be `seedance-2-5`."
+          },
+          "prompt": {
+            "type": "string",
+            "description": "Text prompt. Chinese: recommended up to 500 characters; English: recommended up to 1000 words."
+          },
+          "image_urls": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            },
+            "minItems": 1,
+            "maxItems": 2,
+            "description": "Optional. One URL creates first-frame image-to-video; two URLs create first/last-frame video. Compatible aliases: `image_url` and `image_end_url`."
+          },
+          "duration": {
+            "type": "integer",
+            "minimum": 4,
+            "maximum": 30,
+            "default": 5,
+            "description": "Any integer from 4 to 30 seconds."
+          },
+          "quality": {
+            "type": "string",
+            "enum": [
+              "480p",
+              "720p"
+            ],
+            "default": "720p",
+            "description": "Output resolution. `resolution` is accepted as a compatible alias."
+          },
+          "aspect_ratio": {
+            "type": "string",
+            "enum": [
+              "16:9",
+              "9:16",
+              "1:1",
+              "4:3",
+              "3:4",
+              "21:9",
+              "adaptive"
+            ],
+            "default": "16:9",
+            "description": "Output aspect ratio. Text-to-video accepts every value below. **Image-to-video only accepts `adaptive`** and rejects anything else. `ratio` is accepted as a compatible alias."
+          },
+          "generate_audio": {
+            "type": "boolean",
+            "default": true,
+            "description": "Generate synchronized audio at no additional charge."
+          },
+          "callback_url": {
+            "type": "string",
+            "format": "uri",
+            "description": "Optional public HTTPS callback URL. `custom_callback_url` is accepted as a compatible alias."
+          }
+        },
+        "required": [
+          "model",
+          "prompt"
+        ]
+      }
+    },
+    {
+      "id": "kling-4-5",
+      "kind": "video",
+      "name": "Kling 4.5 Preview",
+      "provider": "Kuaishou",
+      "category": "video-generation",
+      "summary": "Preview of Kling 4.5: text-to-video and first / last frame image-to-video from 3 to 45 seconds at 480p or 1080p, always with native audio. Capabilities may change during the preview.",
+      "capabilities": [
+        "Text to video",
+        "Image to video",
+        "First / last frame",
+        "Native audio",
+        "Up to 45s"
+      ],
+      "price": "from $0.068824 / sec",
+      "pricing": [
+        {
+          "configuration": "480p",
+          "tokens": "3.4412 / sec",
+          "usd": "$0.068824 / sec"
+        },
+        {
+          "configuration": "1080p",
+          "tokens": "12.9045 / sec",
+          "usd": "$0.25809 / sec"
+        }
+      ],
+      "docsUrl": "https://docs.goenhance.ai/api-reference/video-generations/kling-4-5",
+      "endpoint": "/api/v1/videos/generations",
+      "schema": {
+        "type": "object",
+        "description": "Kling 4.5 Preview text-to-video and image-to-video (first frame, optional last frame).\n\n**Pricing** — per second of generated video:\n\n- 480p — 3.4412 tokens ($0.068824)\n- 1080p — 12.9045 tokens ($0.25809)",
+        "properties": {
+          "model": {
+            "type": "string",
+            "enum": [
+              "kling-4-5"
+            ],
+            "description": "Model name. Must be `kling-4-5` on this page."
+          },
+          "prompt": {
+            "type": "string",
+            "maxLength": 2500,
+            "description": "Text prompt describing the scene, motion and camera. Required, up to 2500 characters."
+          },
+          "image_url": {
+            "type": "string",
+            "format": "uri",
+            "description": "First-frame image URL. If provided, runs image-to-video (the aspect ratio follows this image and `aspect_ratio` is ignored); otherwise text-to-video."
+          },
+          "image_end_url": {
+            "type": "string",
+            "format": "uri",
+            "description": "Optional last-frame image URL. Requires `image_url`."
+          },
+          "duration": {
+            "type": "integer",
+            "minimum": 3,
+            "maximum": 45,
+            "default": 5,
+            "description": "Video duration in seconds, any integer from 3 to 45."
+          },
+          "resolution": {
+            "type": "string",
+            "enum": [
+              "480p",
+              "1080p"
+            ],
+            "default": "1080p",
+            "description": "Output resolution. 720p is not available for this model. The 1080p output is close to, not exactly, 1920×1080 (about 1888×1072 at 16:9); 480p is about 848×480 at 16:9."
+          },
+          "aspect_ratio": {
+            "type": "string",
+            "enum": [
+              "16:9",
+              "9:16",
+              "1:1",
+              "4:3",
+              "3:4",
+              "21:9"
+            ],
+            "default": "16:9",
+            "description": "Aspect ratio. Text-to-video only; ignored when `image_url` is provided."
+          }
+        },
+        "required": [
+          "model",
+          "prompt"
+        ]
+      }
+    },
+    {
+      "id": "kling-3-0",
+      "kind": "video",
+      "name": "Kling 3.0",
+      "provider": "Kuaishou",
+      "category": "video-generation",
+      "summary": "Full-featured cinematic generation with multi-shot control, optional sound and 4K.",
+      "capabilities": [
+        "Text to video",
+        "Image to video",
+        "First / last frame",
+        "Multi-shot",
+        "Native audio"
+      ],
+      "price": "from $0.084 / sec",
+      "pricing": [
+        {
+          "configuration": "720p · Sound off",
+          "tokens": "4.2 / sec",
+          "usd": "$0.084 / sec"
+        },
+        {
+          "configuration": "720p · Sound on",
+          "tokens": "6.3 / sec",
+          "usd": "$0.126 / sec"
+        },
+        {
+          "configuration": "1080p · Sound off",
+          "tokens": "5.6 / sec",
+          "usd": "$0.112 / sec"
+        },
+        {
+          "configuration": "1080p · Sound on",
+          "tokens": "8.4 / sec",
+          "usd": "$0.168 / sec"
+        },
+        {
+          "configuration": "4k",
+          "tokens": "21 / sec",
+          "usd": "$0.42 / sec"
+        }
+      ],
+      "docsUrl": "https://docs.goenhance.ai/api-reference/video-generations/kling-3-0",
+      "endpoint": "/api/v1/videos/generations",
+      "schema": {
+        "type": "object",
+        "description": "Kling 3.0. Highest quality with the full feature set: text-to-video, image-to-video, first & last frame, native audio and multi-shot.\n\n**Pricing** — per second of generated video:\n\n- 720p, sound off — 4.2 tokens ($0.084)\n- 720p, sound on — 6.3 tokens ($0.126)\n- 1080p, sound off — 5.6 tokens ($0.112)\n- 1080p, sound on — 8.4 tokens ($0.168)",
+        "properties": {
+          "model": {
+            "type": "string",
+            "enum": [
+              "kling-3-0"
+            ],
+            "description": "Model name. Must be `kling-3-0` on this page."
+          },
+          "prompt": {
+            "type": "string",
+            "description": "Text prompt describing the video."
+          },
+          "image_url": {
+            "type": "string",
+            "format": "uri",
+            "description": "First-frame image URL. If provided, runs image-to-video; otherwise text-to-video."
+          },
+          "image_end_url": {
+            "type": "string",
+            "format": "uri",
+            "description": "Last-frame image URL (first & last frame mode)."
+          },
+          "duration": {
+            "type": "integer",
+            "minimum": 3,
+            "maximum": 15,
+            "default": 5,
+            "description": "Video duration in seconds (3-15)."
+          },
+          "resolution": {
+            "type": "string",
+            "enum": [
+              "720p",
+              "1080p",
+              "4k"
+            ],
+            "default": "720p",
+            "description": "Output resolution. `quality` is accepted as a compatible alias. 4K became available when this model moved to Kling's current API."
+          },
+          "ratio": {
+            "type": "string",
+            "enum": [
+              "16:9",
+              "9:16",
+              "1:1"
+            ],
+            "description": "Aspect ratio. Text-to-video only; ignored when image_url is provided."
+          },
+          "sound": {
+            "type": "string",
+            "enum": [
+              "on",
+              "off"
+            ],
+            "default": "off",
+            "description": "Native audio generation. Increases the per-second cost (see pricing)."
+          },
+          "model_params": {
+            "type": "object",
+            "description": "Advanced model parameters.",
+            "properties": {
+              "multi_shot": {
+                "type": "boolean",
+                "description": "Enable multi-shot video generation. The shot type is decided automatically."
+              }
+            }
+          }
+        },
+        "required": [
+          "model",
+          "prompt"
+        ]
+      }
+    },
+    {
+      "id": "veo-3-1-fast",
+      "kind": "video",
+      "name": "Veo 3.1 Fast",
+      "provider": "Google",
+      "category": "video-generation",
+      "summary": "Cost-efficient Veo 3.1 generation from text, a single image or first / last frames.",
+      "capabilities": [
+        "Text to video",
+        "Image to video",
+        "First / last frame",
+        "Native audio"
+      ],
+      "price": "from $0.161 / sec",
+      "pricing": [
+        {
+          "configuration": "720p / 1080p",
+          "tokens": "8.06 / sec",
+          "usd": "$0.1612 / sec"
+        },
+        {
+          "configuration": "4k",
+          "tokens": "24.18 / sec",
+          "usd": "$0.4836 / sec"
+        }
+      ],
+      "docsUrl": "https://docs.goenhance.ai/api-reference/video-generations/veo-3-1-fast",
+      "endpoint": "/api/v1/videos/generations",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "model": {
+            "type": "string",
+            "enum": [
+              "veo-3-1-fast"
+            ],
+            "description": "Model name. Must be `veo-3-1-fast`.",
+            "default": "veo-3-1-fast"
+          },
+          "prompt": {
+            "type": "string",
+            "description": "Text prompt describing the video. Max 2000 tokens. Translated to English automatically."
+          },
+          "image_url": {
+            "type": "string",
+            "format": "uri",
+            "description": "Optional. With only image_url the video unfolds from that image; add image_end_url to generate a transition between the two frames."
+          },
+          "image_end_url": {
+            "type": "string",
+            "format": "uri",
+            "description": "Optional. Last-frame image URL. Requires `image_url` — last-frame-only is not supported."
+          },
+          "duration": {
+            "type": "integer",
+            "enum": [
+              4,
+              6,
+              8
+            ],
+            "default": 8,
+            "description": "Clip length in seconds. Billing is per video, so 4s and 8s cost the same — 8 gives the most content for the price."
+          },
+          "quality": {
+            "type": "string",
+            "enum": [
+              "720p",
+              "1080p",
+              "4k"
+            ],
+            "default": "720p",
+            "description": "Output resolution. Changes the price — see the pricing table above."
+          },
+          "ratio": {
+            "type": "string",
+            "enum": [
+              "16:9",
+              "9:16",
+              "Auto"
+            ],
+            "default": "16:9",
+            "description": "Output aspect ratio. `auto` lets the model pick from the input image, or from the prompt for text-to-video. ⚠️ Fixed at 16:9 when `ref_imgs` is used. `aspect_ratio` is accepted as a compatible alias."
+          }
+        },
+        "required": [
+          "model",
+          "prompt"
+        ]
+      }
+    },
+    {
+      "id": "veo-3-1-lite",
+      "kind": "video",
+      "name": "Veo 3.1 Lite",
+      "provider": "Google",
+      "category": "video-generation",
+      "summary": "Most affordable Veo 3.1 tier for high-volume generation from text, a single image or first / last frames.",
+      "capabilities": [
+        "Text to video",
+        "Image to video",
+        "First / last frame",
+        "Native audio"
+      ],
+      "price": "from $0.081 / sec",
+      "pricing": [
+        {
+          "configuration": "720p / 1080p",
+          "tokens": "4.03 / sec",
+          "usd": "$0.0806 / sec"
+        }
+      ],
+      "docsUrl": "https://docs.goenhance.ai/api-reference/video-generations/veo-3-1-lite",
+      "endpoint": "/api/v1/videos/generations",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "model": {
+            "type": "string",
+            "enum": [
+              "veo-3-1-lite"
+            ],
+            "description": "Model name. Must be `veo-3-1-lite`.",
+            "default": "veo-3-1-lite"
+          },
+          "prompt": {
+            "type": "string",
+            "description": "Text prompt describing the video. Max 2000 tokens. Translated to English automatically."
+          },
+          "image_url": {
+            "type": "string",
+            "format": "uri",
+            "description": "Optional. With only image_url the video unfolds from that image; add image_end_url to generate a transition between the two frames."
+          },
+          "image_end_url": {
+            "type": "string",
+            "format": "uri",
+            "description": "Optional. Last-frame image URL. Requires `image_url` — last-frame-only is not supported."
+          },
+          "duration": {
+            "type": "integer",
+            "enum": [
+              4,
+              6,
+              8
+            ],
+            "default": 8,
+            "description": "Clip length in seconds. Billing is per video, so 4s and 8s cost the same — 8 gives the most content for the price."
+          },
+          "quality": {
+            "type": "string",
+            "enum": [
+              "720p",
+              "1080p"
+            ],
+            "default": "720p",
+            "description": "Output resolution. Changes the price — see the pricing table above."
+          },
+          "ratio": {
+            "type": "string",
+            "enum": [
+              "16:9",
+              "9:16",
+              "Auto"
+            ],
+            "default": "16:9",
+            "description": "Output aspect ratio. `auto` lets the model pick from the input image, or from the prompt for text-to-video. ⚠️ Fixed at 16:9 when `ref_imgs` is used. `aspect_ratio` is accepted as a compatible alias."
+          }
+        },
+        "required": [
+          "model",
+          "prompt"
+        ]
+      }
+    },
+    {
+      "id": "wan-3-0",
+      "kind": "video",
+      "name": "Wan 3.0",
+      "provider": "Alibaba",
+      "category": "video-generation",
+      "summary": "Text-to-video and image-to-video with first and last frame control, up to 30 seconds.",
+      "capabilities": [
+        "Text to video",
+        "Image to video",
+        "First / last frame",
+        "Native audio"
+      ],
+      "price": "from $0.058 / sec",
+      "pricing": [
+        {
+          "configuration": "480p",
+          "tokens": "2.91 / sec",
+          "usd": "$0.0582 / sec"
+        },
+        {
+          "configuration": "720p",
+          "tokens": "5.82 / sec",
+          "usd": "$0.1164 / sec"
+        },
+        {
+          "configuration": "1080p",
+          "tokens": "11.64 / sec",
+          "usd": "$0.2328 / sec"
+        }
+      ],
+      "docsUrl": "https://docs.goenhance.ai/api-reference/video-generations/wan-3-0",
+      "endpoint": "/api/v1/videos/generations",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "model": {
+            "type": "string",
+            "enum": [
+              "wan-3-0"
+            ],
+            "description": "Model name. Must be `wan-3-0`."
+          },
+          "prompt": {
+            "type": "string",
+            "description": "Text prompt describing the video."
+          },
+          "image_url": {
+            "type": "string",
+            "format": "uri",
+            "description": "Optional. First-frame image URL. Omit for text-to-video."
+          },
+          "ratio": {
+            "type": "string",
+            "enum": [
+              "adaptive",
+              "16:9",
+              "4:3",
+              "1:1",
+              "3:4",
+              "9:16"
+            ],
+            "default": "adaptive",
+            "description": "Output aspect ratio. `adaptive` lets the model pick from the input media. Note: unlike Wan 2.7 there is no 21:9. `aspect_ratio` is accepted as a compatible alias."
+          },
+          "duration": {
+            "type": "integer",
+            "minimum": 2,
+            "maximum": 30,
+            "default": 5,
+            "description": "Video duration in seconds. Any integer from 2 to 30."
+          },
+          "resolution": {
+            "type": "string",
+            "enum": [
+              "480p",
+              "720p",
+              "1080p"
+            ],
+            "default": "720p",
+            "description": "Output resolution, lowercase like every other video model. `quality` is accepted as a compatible alias."
+          },
+          "image_end_url": {
+            "type": "string",
+            "format": "uri",
+            "description": "Optional. Last-frame image URL. Must be used together with image_url."
+          },
+          "generate_audio": {
+            "type": "boolean",
+            "default": true,
+            "description": "Whether the output contains an audio track. Enabling it costs no extra."
+          },
+          "seed": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2147483647,
+            "description": "Optional. Fixing the seed makes results more reproducible."
+          }
+        },
+        "required": [
+          "model",
+          "prompt"
+        ]
+      }
+    },
+    {
+      "id": "hailuo_h3",
+      "kind": "video",
+      "name": "MiniMax H3",
+      "provider": "MiniMax",
+      "category": "video-generation",
+      "summary": "MiniMax H3 text-to-video and image-to-video with first and last frame control.",
+      "capabilities": [
+        "Text to video",
+        "Image to video",
+        "First / last frame"
+      ],
+      "price": "from $0.030 / sec",
+      "pricing": [
+        {
+          "configuration": "480p",
+          "tokens": "1.5 / sec",
+          "usd": "$0.030 / sec"
+        },
+        {
+          "configuration": "720p",
+          "tokens": "3 / sec",
+          "usd": "$0.060 / sec"
+        },
+        {
+          "configuration": "2K",
+          "tokens": "4.5 / sec",
+          "usd": "$0.090 / sec"
+        }
+      ],
+      "docsUrl": "https://docs.goenhance.ai/api-reference/video-generations/minimax-h3",
+      "endpoint": "/api/v1/videos/generations",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "model": {
+            "type": "string",
+            "enum": [
+              "hailuo_h3"
+            ],
+            "description": "Model name. Must be `hailuo_h3`."
+          },
+          "prompt": {
+            "type": "string",
+            "maxLength": 7000,
+            "description": "Text prompt describing the video. Required. Max 7000 characters."
+          },
+          "image_url": {
+            "type": "string",
+            "format": "uri",
+            "description": "Optional first-frame image. JPG/PNG/WEBP, ≤10MB, shortest side ≥300px. When provided, runs image-to-video and the output ratio follows the image."
+          },
+          "image_end_url": {
+            "type": "string",
+            "format": "uri",
+            "description": "Optional last-frame image (same limits as image_url). Must be used together with image_url."
+          },
+          "resolution": {
+            "type": "string",
+            "enum": [
+              "480p",
+              "720p",
+              "2K"
+            ],
+            "default": "2K",
+            "description": "Output resolution. **This also selects the generation backend and the price** — see the pricing table below."
+          },
+          "duration": {
+            "type": "integer",
+            "minimum": 5,
+            "maximum": 15,
+            "default": 5,
+            "description": "Video duration in seconds. Any integer from 5 to 15."
+          },
+          "ratio": {
+            "type": "string",
+            "enum": [
+              "21:9",
+              "16:9",
+              "4:3",
+              "1:1",
+              "3:4",
+              "9:16"
+            ],
+            "default": "16:9",
+            "description": "Aspect ratio. Text-to-video only; ignored when image_url is provided (the ratio then follows the input image)."
+          },
+          "audio_url": {
+            "type": "string",
+            "format": "uri",
+            "description": "Optional. Drives the video with this audio: the characters lip-sync to it, and the output's soundtrack is the audio clip from `audio_start` to `audio_start + duration`. Pass the whole song or speech track; it does not need to be pre-cut. MP3/WAV/M4A/AAC/FLAC/OGG, ≤50MB. Works with text-to-video, image-to-video and first/last frame. No extra charge."
+          },
+          "audio_start": {
+            "type": "number",
+            "minimum": 0,
+            "default": 0,
+            "description": "Optional. Where to start reading `audio_url`, in seconds (decimals allowed). Must be used together with `audio_url`. The audio left after `audio_start` must cover `duration`: a shortfall of less than one second is accepted (the video then ends with the audio); anything more is rejected before tokens are charged."
+          }
+        },
+        "required": [
+          "model",
+          "prompt"
+        ]
+      }
+    },
+    {
+      "id": "viduq3_turbo",
+      "kind": "video",
+      "name": "Vidu Q3 Turbo",
+      "provider": "ShengShu",
+      "category": "video-generation",
+      "summary": "Fast, lower-cost Vidu output for text, image and start-end frame generation.",
+      "capabilities": [
+        "Text to video",
+        "Image to video",
+        "End frame",
+        "Native audio"
+      ],
+      "price": "from $0.035 / sec",
+      "pricing": [
+        {
+          "configuration": "540p",
+          "tokens": "1.75 / sec",
+          "usd": "$0.035 / sec"
+        },
+        {
+          "configuration": "720p",
+          "tokens": "2.75 / sec",
+          "usd": "$0.055 / sec"
+        },
+        {
+          "configuration": "1080p",
+          "tokens": "3.25 / sec",
+          "usd": "$0.065 / sec"
+        }
+      ],
+      "docsUrl": "https://docs.goenhance.ai/api-reference/video-generations/viduq3-turbo",
+      "endpoint": "/api/v1/videos/generations",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "model": {
+            "type": "string",
+            "enum": [
+              "viduq3_turbo"
+            ],
+            "description": "Model name. Must be `viduq3_turbo`."
+          },
+          "prompt": {
+            "type": "string",
+            "description": "Text prompt describing the video."
+          },
+          "image_url": {
+            "type": "string",
+            "format": "uri",
+            "description": "Optional first-frame image URL. If provided, runs image-to-video; otherwise text-to-video."
+          },
+          "image_end_url": {
+            "type": "string",
+            "format": "uri",
+            "description": "Optional last-frame image URL. Pass together with `image_url` for start-end frame video generation."
+          },
+          "duration": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 16,
+            "default": 5,
+            "description": "Video duration in seconds (1-16). Defaults to 5."
+          },
+          "resolution": {
+            "type": "string",
+            "enum": [
+              "540p",
+              "720p",
+              "1080p"
+            ],
+            "default": "720p",
+            "description": "Output resolution."
+          },
+          "ratio": {
+            "type": "string",
+            "description": "Aspect ratio for text-to-video."
+          }
+        },
+        "required": [
+          "model",
+          "prompt"
+        ]
+      }
+    },
+    {
+      "id": "grok_imagine_1_5",
+      "kind": "video",
+      "name": "Grok Imagine 1.5",
+      "provider": "xAI",
+      "category": "video-generation",
+      "summary": "Text-to-video, or animate a single reference image, with 1080p available.",
+      "capabilities": [
+        "Text to video",
+        "Image to video",
+        "Up to 1080p"
+      ],
+      "price": "from $0.05 / sec",
+      "pricing": [
+        {
+          "configuration": "480p",
+          "tokens": "2.5 / sec",
+          "usd": "$0.05 / sec"
+        },
+        {
+          "configuration": "720p",
+          "tokens": "4.7 / sec",
+          "usd": "$0.094 / sec"
+        },
+        {
+          "configuration": "1080p",
+          "tokens": "9.4 / sec",
+          "usd": "$0.188 / sec"
+        }
+      ],
+      "docsUrl": "https://docs.goenhance.ai/api-reference/video-generations/grok-imagine-1-5",
+      "endpoint": "/api/v1/videos/generations",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "model": {
+            "type": "string",
+            "enum": [
+              "grok_imagine_1_5"
+            ],
+            "description": "Model name. Must be `grok_imagine_1_5`."
+          },
+          "prompt": {
+            "type": "string",
+            "maxLength": 4096,
+            "description": "Text prompt describing the video. Max 4096 characters."
+          },
+          "image_url": {
+            "type": "string",
+            "format": "uri",
+            "description": "Optional reference image URL. Omit it for pure text-to-video. The model uses it as a reference for subject, scene and style and may recompose it, so the video does not necessarily start from this exact image — to pin the opening shot, use `first_frame_url`. Max 20MB; jpeg/png/webp. This endpoint takes a single image — for 2-7 reference images use `grok_imagine_1_5_refs`. (The legacy `image_urls` array is still accepted and still limited to one item.)"
+          },
+          "first_frame_url": {
+            "type": "string",
+            "format": "uri",
+            "description": "Optional first-frame image URL. The video starts from this image. Can be combined with reference images. Max 20MB; jpeg/png/webp."
+          },
+          "last_frame_url": {
+            "type": "string",
+            "format": "uri",
+            "description": "Optional last-frame image URL. The video ends on this image. Can be used without `first_frame_url`. Pass the same image as `first_frame_url` for a seamless loop. Max 20MB; jpeg/png/webp."
+          },
+          "duration": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 15,
+            "default": 8,
+            "description": "Video duration in seconds (1-15). Default 8."
+          },
+          "resolution": {
+            "type": "string",
+            "enum": [
+              "480p",
+              "720p",
+              "1080p"
+            ],
+            "default": "480p",
+            "description": "Output resolution. 1080p takes longer to finish."
+          },
+          "ratio": {
+            "type": "string",
+            "enum": [
+              "auto",
+              "1:1",
+              "16:9",
+              "9:16",
+              "3:2",
+              "2:3"
+            ],
+            "default": "auto",
+            "description": "Aspect ratio. Effective for text-to-video; when a reference image is supplied the video follows the image's dimensions."
+          }
+        },
+        "required": [
+          "model",
+          "prompt"
+        ]
+      }
+    },
+    {
+      "id": "pixverse-v7",
+      "kind": "video",
+      "name": "PixVerse V7",
+      "provider": "PixVerse",
+      "category": "video-generation",
+      "summary": "Text-to-video and first-frame image-to-video from 3 to 60 seconds, up to 2K, with optional generated audio.",
+      "capabilities": [
+        "Text to video",
+        "Image to video",
+        "Optional audio",
+        "Up to 60s"
+      ],
+      "price": "from $0.03744 / sec",
+      "pricing": [
+        {
+          "configuration": "480p",
+          "tokens": "1.872 / sec",
+          "usd": "$0.03744 / sec"
+        },
+        {
+          "configuration": "720p",
+          "tokens": "3.692 / sec",
+          "usd": "$0.07384 / sec"
+        },
+        {
+          "configuration": "1080p",
+          "tokens": "7.384 / sec",
+          "usd": "$0.14768 / sec"
+        },
+        {
+          "configuration": "2K",
+          "tokens": "13.884 / sec",
+          "usd": "$0.27768 / sec"
+        }
+      ],
+      "docsUrl": "https://docs.goenhance.ai/api-reference/video-generations/pixverse-v7",
+      "endpoint": "/api/v1/videos/generations",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "model": {
+            "type": "string",
+            "enum": [
+              "pixverse-v7"
+            ],
+            "description": "Model name. Must be `pixverse-v7`."
+          },
+          "prompt": {
+            "type": "string",
+            "description": "Text prompt. Required for text-to-video; optional when `image_url` is provided. If sent, it must not be blank. Used exactly as sent."
+          },
+          "image_url": {
+            "type": "string",
+            "format": "uri",
+            "description": "Optional first-frame image (public HTTP(S) URL). When provided, the request becomes image-to-video and the output follows the image's aspect ratio. jpg / jpeg / png / webp, ≤10MB, width and height each ≤4096px. GIF is not supported. An `image_urls` array with exactly one URL is also accepted — send one or the other, not both."
+          },
+          "duration": {
+            "type": "integer",
+            "minimum": 3,
+            "maximum": 60,
+            "default": 5,
+            "description": "Any integer from 3 to 60 seconds. Billed per output second."
+          },
+          "resolution": {
+            "type": "string",
+            "enum": [
+              "480p",
+              "720p",
+              "1080p",
+              "2k"
+            ],
+            "default": "720p",
+            "description": "Output resolution (case-insensitive). `quality` is accepted as a compatible alias."
+          },
+          "ratio": {
+            "type": "string",
+            "enum": [
+              "16:9",
+              "4:3",
+              "3:2",
+              "21:9",
+              "1:1",
+              "9:16",
+              "3:4",
+              "2:3"
+            ],
+            "default": "16:9",
+            "description": "Output aspect ratio for text-to-video. Ignored when `image_url` is provided (the output follows the first frame). `aspect_ratio` is accepted as a compatible alias."
+          },
+          "generate_audio": {
+            "type": "boolean",
+            "default": false,
+            "description": "Generate background music and sound effects. Same price with or without audio. For compatibility with PixVerse V6, `sound: \"on\"` / `\"off\"` is also accepted."
+          }
+        },
+        "required": [
+          "model"
+        ]
+      }
+    },
+    {
+      "id": "elevenlabs-v4",
+      "kind": "audio",
+      "name": "ElevenLabs v4",
+      "provider": "ElevenLabs",
+      "category": "audio-generation",
+      "summary": "Eleven v4 Turbo: expressive text to speech with inline audio tags like [whispering] and adjustable speed, returned as an mp3 URL.",
+      "capabilities": [
+        "Text to speech",
+        "Multiple voices",
+        "Audio tags",
+        "Speed control"
+      ],
+      "price": "$0.040 / 200 chars",
+      "pricing": [
+        {
+          "configuration": "Per 200 characters",
+          "tokens": "2 / 200 chars",
+          "usd": "$0.040 / 200 chars"
+        }
+      ],
+      "docsUrl": "https://docs.goenhance.ai/api-reference/audio-generations/elevenlabs-v4",
+      "endpoint": "/api/v1/audio/generations",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "model": {
+            "type": "string",
+            "enum": [
+              "elevenlabs-v4"
+            ],
+            "description": "Model name. Must be `elevenlabs-v4`."
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 5000,
+            "description": "Text to synthesize. Required. Max 5000 characters. Billing is based on this length. You can put audio tags in square brackets inline to steer delivery, e.g. `[whispering] Can you keep a secret?`."
+          },
+          "voice": {
+            "type": "string",
+            "description": "Voice. Optional — defaults to `Rachel`. One of the ElevenLabs preset voices (case-insensitive): `Rachel`, `Aria`, `Roger`, `Sarah`, `Laura`, `Charlie`, `George`, `Callum`, `River`, `Liam`, `Charlotte`, `Alice`, `Matilda`, `Will`, `Jessica`, `Eric`, `Chris`, `Brian`, `Daniel`, `Lily`, `Bill` — or a 20-character ElevenLabs voice id such as `21m00Tcm4TlvDq8ikWAM`.",
+            "default": "Rachel",
+            "maxLength": 100
+          },
+          "speed": {
+            "type": "number",
+            "minimum": 0.7,
+            "maximum": 1.2,
+            "description": "Optional playback speed. Any number from 0.7 to 1.2. Omit (or pass 1) to use the model default. When `speed` is not 1, the request is rendered by the previous-generation ElevenLabs engine so the speed setting still applies; the voice texture may differ slightly from the default v4 output."
+          }
+        },
+        "required": [
+          "model",
+          "text"
+        ]
+      }
+    },
+    {
+      "id": "minimax-speech-2-8",
+      "kind": "audio",
+      "name": "MiniMax Speech 2.8",
+      "provider": "MiniMax",
+      "category": "audio-generation",
+      "summary": "MiniMax's latest Turbo speech model: turn text into natural, expressive speech and get back an mp3 URL.",
+      "capabilities": [
+        "Text to speech",
+        "Multiple voices"
+      ],
+      "price": "$0.040 / 200 chars",
+      "pricing": [
+        {
+          "configuration": "Per 200 characters",
+          "tokens": "2 / 200 chars",
+          "usd": "$0.040 / 200 chars"
+        }
+      ],
+      "docsUrl": "https://docs.goenhance.ai/api-reference/audio-generations/minimax-speech-2-8",
+      "endpoint": "/api/v1/audio/generations",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "model": {
+            "type": "string",
+            "enum": [
+              "minimax-speech-2-8"
+            ],
+            "description": "Model name. Must be `minimax-speech-2-8`."
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 5000,
+            "description": "Text to synthesize. Required. Max 5000 characters. Billing is based on this length."
+          },
+          "voice": {
+            "type": "string",
+            "description": "Voice id. Optional — defaults to `Wise_Woman`. Accepts any voice id MiniMax knows: short system voices (`Wise_Woman`, `Friendly_Person`, `Inspirational_girl`, `Deep_Voice_Man`, `Calm_Woman`, `Casual_Guy`, `Lively_Girl`, `Patient_Man`, `Young_Knight`, `Determined_Man`, `Lovely_Girl`, `Decent_Boy`, `Imposing_Manner`, `Elegant_Man`, `Abbess`, `Sweet_Girl_2`, `Exuberant_Girl`), locale-prefixed ones (`English_Graceful_Lady`, `English_radiant_girl`, `Japanese_Whisper_Belle`, `Chinese (Mandarin)_Lyrical_Voice`, `Cantonese_GentleLady`), and cloned voice ids (`moss_audio_...`). A voice the model does not know makes the task fail, and the tokens are refunded automatically.",
+            "default": "Wise_Woman",
+            "maxLength": 100
+          }
+        },
+        "required": [
+          "model",
+          "text"
+        ]
+      }
+    },
+    {
+      "id": "suno-v6",
+      "kind": "audio",
+      "name": "Suno V6",
+      "provider": "Suno",
+      "category": "audio-generation",
+      "summary": "Generate full songs with vocals or instrumentals from a prompt, or from your own lyrics and style. Returns 2 songs per request.",
+      "capabilities": [
+        "Text to music",
+        "Custom lyrics",
+        "Instrumental",
+        "Image / video / audio reference"
+      ],
+      "price": "$0.10 / request",
+      "pricing": [
+        {
+          "configuration": "Per request (2 songs)",
+          "tokens": "5 / request",
+          "usd": "$0.10 / request"
+        }
+      ],
+      "docsUrl": "https://docs.goenhance.ai/api-reference/audio-generations/suno-v6",
+      "endpoint": "/api/v1/audio/generations",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "model": {
+            "type": "string",
+            "enum": [
+              "suno-v6"
+            ],
+            "description": "Model name. Must be `suno-v6`."
+          },
+          "custom_mode": {
+            "type": "boolean",
+            "default": false,
+            "description": "`false` (default, simple mode): describe the song in `prompt` and the model writes the lyrics. `true` (custom mode): you provide `title` and `lyrics` (or `instrumental: true`) and can set `duration` and the fine-tuning parameters."
+          },
+          "prompt": {
+            "type": "string",
+            "maxLength": 3000,
+            "description": "Simple mode only. What the song should be about and sound like. Max 3000 characters. Required in simple mode unless you give `style`, `lyrics` or reference media."
+          },
+          "instrumental": {
+            "type": "boolean",
+            "default": false,
+            "description": "`true` = no vocals. When `true`, `lyrics`, `vocal_gender` and `audio_weight` must not be sent."
+          },
+          "variant": {
+            "type": "string",
+            "enum": [
+              "standard",
+              "mini",
+              "wild"
+            ],
+            "default": "standard",
+            "description": "Suno V6 flavor. `standard` = V6 (natural vocals, rich detail), `mini` = V6 Mini (lighter and faster), `wild` = V6 Wild (bolder, more experimental). All three cost the same."
+          },
+          "style": {
+            "type": "string",
+            "maxLength": 1000,
+            "description": "Optional. Music style, e.g. `lofi hip hop, mellow piano, rainy night`. Max 1000 characters."
+          },
+          "lyrics": {
+            "type": "string",
+            "maxLength": 5000,
+            "description": "Optional. In custom mode: the exact lyrics to sing (required unless `instrumental` is `true`). In simple mode: optional lyric material the model may draw from. Use section markers such as `[Verse]` and `[Chorus]`. Max 5000 characters."
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 80,
+            "description": "Custom mode only, and required there. Song title. Max 80 characters."
+          },
+          "negative_tags": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "Custom mode only. Styles or traits to avoid. Max 200 characters."
+          },
+          "duration": {
+            "type": "integer",
+            "minimum": 10,
+            "maximum": 360,
+            "description": "Custom mode only. Target length in seconds, 10 to 360. Omit to let the model decide."
+          },
+          "vocal_gender": {
+            "type": "string",
+            "enum": [
+              "male",
+              "female"
+            ],
+            "description": "Custom mode only. Preferred singer gender (`m` / `f` also accepted). This raises the probability; it is not guaranteed."
+          },
+          "style_weight": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1,
+            "description": "Custom mode only. How strictly to follow `style`, from 0 to 1 (rounded to 2 decimals)."
+          },
+          "weirdness_constraint": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1,
+            "description": "Custom mode only. How experimental the result may be, from 0 to 1 (rounded to 2 decimals)."
+          },
+          "audio_weight": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1,
+            "description": "Custom mode only. How much the result follows the audio features of the source, from 0 to 1 (rounded to 2 decimals). Not available when `instrumental` is `true`."
+          },
+          "variety": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4,
+            "default": 1,
+            "description": "Custom mode only. How different the versions are from each other: 0 off, 1 normal (default), 2 high, 3 extra, 4 max."
+          },
+          "image_urls": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            },
+            "maxItems": 5,
+            "description": "Simple mode only. Up to 5 reference images (jpeg / png / webp / bmp, each up to 10 MB) that the song should be inspired by (photo to music)."
+          },
+          "video_urls": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            },
+            "maxItems": 1,
+            "description": "Simple mode only. Up to 1 reference video (mp4 / mov / webm, up to 100 MB and 241 seconds)."
+          },
+          "audio_urls": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            },
+            "description": "Simple mode only. Reference audio (each 6 seconds to 30 minutes, up to 500 MB). `style` + `lyrics` + all reference media together must not exceed 10 items."
+          }
+        },
+        "required": [
+          "model"
+        ]
+      }
+    },
+    {
+      "id": "gemini-3-8-flash-tts",
+      "kind": "audio",
+      "name": "Gemini 3.8 Flash TTS",
+      "provider": "Google",
+      "category": "audio-generation",
+      "summary": "Google's studio-grade text-to-speech with expressive delivery, 30 prebuilt voices plus a 2,000+ voice library, and 130+ languages. Returns a WAV URL.",
+      "capabilities": [
+        "Text to speech",
+        "Multiple voices",
+        "Style control",
+        "130+ languages"
+      ],
+      "price": "$0.0526 / 200 chars",
+      "pricing": [
+        {
+          "configuration": "Per 200 characters",
+          "tokens": "2.63 / 200 chars",
+          "usd": "$0.0526 / 200 chars"
+        }
+      ],
+      "docsUrl": "https://docs.goenhance.ai/api-reference/audio-generations/gemini-3-8-flash-tts",
+      "endpoint": "/api/v1/audio/generations",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "model": {
+            "type": "string",
+            "enum": [
+              "gemini-3-8-flash-tts"
+            ],
+            "description": "Model name. Must be `gemini-3-8-flash-tts`."
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000,
+            "description": "Text to synthesize, read verbatim. Required. Max 4000 characters. Billing is based on this length. A single request can produce about 8 minutes of audio; very slow styles on long texts can hit that limit, in which case the task fails and is refunded — split the text into shorter parts."
+          },
+          "voice": {
+            "type": "string",
+            "description": "Voice. Optional — defaults to `Kore`. One of the 30 prebuilt voices (case-insensitive): `Kore`, `Zephyr`, `Puck`, `Charon`, `Fenrir`, `Leda`, `Orus`, `Aoede`, `Callirrhoe`, `Autonoe`, `Enceladus`, `Iapetus`, `Umbriel`, `Algieba`, `Despina`, `Erinome`, `Algenib`, `Rasalgethi`, `Laomedeia`, `Achernar`, `Alnilam`, `Schedar`, `Gacrux`, `Pulcherrima`, `Achird`, `Zubenelgenubi`, `Vindemiatrix`, `Sadachbia`, `Sadaltager`, `Sulafat` — or a voice id from the Gemini voice library, such as `en-us-advisor-1` (browse the full library in Google AI Studio). All voices can speak any supported language."
+          },
+          "style": {
+            "type": "string",
+            "maxLength": 500,
+            "description": "Optional. A short natural-language description of the delivery for the whole text — tone, emotion, pace or volume, e.g. `warm and upbeat`, `whispered urgently`, `speaking slowly and calmly`. Leave it out for a natural read. There is no `speed` parameter; describe the pace here instead. Slower styles produce longer audio for the same text."
+          }
+        },
+        "required": [
+          "model",
+          "text"
+        ]
+      }
+    },
+    {
+      "id": "elevenlabs-sound-effects-v3",
+      "kind": "audio",
+      "name": "ElevenLabs Sound Effects v3",
+      "provider": "ElevenLabs",
+      "category": "audio-generation",
+      "summary": "Turn a text description into a sound effect or ambience clip (MP3, 44.1 kHz). You set the exact length and pay per second; optional seamless loop for background beds.",
+      "capabilities": [
+        "Text to sound effect",
+        "Ambience",
+        "Seamless loop",
+        "Up to 30s"
+      ],
+      "price": "$0.0026 / sec",
+      "pricing": [
+        {
+          "configuration": "Per second of audio",
+          "tokens": "0.13 / sec",
+          "usd": "$0.0026 / sec"
+        }
+      ],
+      "docsUrl": "https://docs.goenhance.ai/api-reference/audio-generations/elevenlabs-sound-effects-v3",
+      "endpoint": "/api/v1/audio/generations",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "model": {
+            "type": "string",
+            "enum": [
+              "elevenlabs-sound-effects-v3"
+            ],
+            "description": "Model name. Must be `elevenlabs-sound-effects-v3`."
+          },
+          "prompt": {
+            "type": "string",
+            "maxLength": 1000,
+            "description": "Describe the sound you want, e.g. `Heavy rain on a tin roof with distant rolling thunder` or `Glass shattering on a tile floor`. Max 1000 characters."
+          },
+          "duration": {
+            "type": "number",
+            "minimum": 0.5,
+            "maximum": 30,
+            "multipleOf": 0.1,
+            "description": "Required. Length of the clip in seconds, 0.5 to 30, with at most one decimal place (e.g. `2.5`). This is the billed length."
+          },
+          "loop": {
+            "type": "boolean",
+            "default": false,
+            "description": "Optional. `true` makes the clip loop seamlessly, for ambience and background beds. Default `false`."
+          },
+          "prompt_influence": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1,
+            "description": "Optional, 0 to 1. Higher values follow the prompt more closely with less variation; lower values give the model more creative freedom. Uses the model's default (0.3) when omitted."
+          }
+        },
+        "required": [
+          "model",
+          "prompt",
+          "duration"
+        ]
+      }
+    }
+  ]
+}

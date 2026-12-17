@@ -1,0 +1,18 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "goenhance-mcp",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true },
+  "vars": {
+    "GOENHANCE_API_BASE": "https://api.goenhance.ai"
+  },
+  // namespace_id must be unique per rate limiter within the Cloudflare account
+  "ratelimits": [
+    { "name": "GEN_LIMITER", "namespace_id": "917301", "simple": { "limit": 10, "period": 60 } },
+    { "name": "CALL_LIMITER", "namespace_id": "917302", "simple": { "limit": 120, "period": 60 } }
+  ],
+  "routes": [{ "pattern": "mcp.goenhance.ai", "custom_domain": true }],
+  "workers_dev": false
+}

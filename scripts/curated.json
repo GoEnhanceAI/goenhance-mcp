@@ -1,0 +1,37 @@
+{
+  "_comment": "Models exposed over MCP. After editing, run npm run build:models (see README).",
+  "image": [
+    "gpt-image-2-6-sunburst",
+    "gpt-image-2-5-flare",
+    "nano-banana-pro",
+    "nano-banana-pro-edit",
+    "nano-banana-2-1",
+    "nano-banana-2-1-edit",
+    "seedream-5-5",
+    "flux-2-9b",
+    "qwen-image-edit",
+    "goenhance-2-0",
+    "background-remover",
+    "image-upscaler-pro"
+  ],
+  "video": [
+    "seedance-2-0",
+    "seedance-2-5",
+    "kling-4-5",
+    "kling-3-0",
+    "veo-3-1-fast",
+    "veo-3-1-lite",
+    "wan-3-0",
+    "hailuo_h3",
+    "viduq3_turbo",
+    "grok_imagine_1_5",
+    "pixverse-v7"
+  ],
+  "audio": [
+    "elevenlabs-v4",
+    "minimax-speech-2-8",
+    "suno-v6",
+    "gemini-3-8-flash-tts",
+    "elevenlabs-sound-effects-v3"
+  ]
+}
